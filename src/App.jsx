@@ -10,6 +10,8 @@ import { IconPlus, IconSchool } from "./components/icons"
 import { SubHeading } from "./components/SubHeading"
 import { ToDoItem } from "./components/ToDoItem"
 import { ToDoList } from "./components/ToDoList"
+import TextInput from "./components/TextInput"
+import { ActionButton } from "./components/ActionButton"
 
 const todos = [
 	{
@@ -85,7 +87,10 @@ function App() {
 					</ToDoList>
 					<Footer>
 						<Dialog isShown={dialogShown} onClose={toggleDialog}>
-							<p>This is the content of the dialog.</p>
+							<TextInput placeholder="Digite o item que deseja adicionar" />
+							<ActionButton>
+								Salvar item
+							</ActionButton>
 						</Dialog>
 						<FabButton onClick={toggleDialog}>
 							<IconPlus />

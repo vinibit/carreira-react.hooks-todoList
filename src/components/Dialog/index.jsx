@@ -35,7 +35,9 @@ export function Dialog({ isShown, onClose, children }) {
                         <IconClose />
                     </button>
                 </div>
-                {children}
+                <div className="content">
+                    {children}
+                </div>
             </dialog>            
         </>
     )

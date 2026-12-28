@@ -1,0 +1,14 @@
+.action-button {
+    color: #FFF;
+    background-color: #877EED;
+    border-radius: 24px;
+    border: none;
+    padding: 16px 12px;
+    font-size: 16px;
+    line-height: 150%;
+    cursor: pointer;  
+}
+
+.action-button:hover {
+    background-color: #544ACB;
+}
