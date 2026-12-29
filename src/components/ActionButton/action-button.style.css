@@ -1,9 +1,10 @@
 .action-button {
     color: #FFF;
+    font-weight: 600;
     background-color: #877EED;
     border-radius: 24px;
     border: none;
-    padding: 16px 12px;
+    padding: 16px;
     font-size: 16px;
     line-height: 150%;
     cursor: pointer;  

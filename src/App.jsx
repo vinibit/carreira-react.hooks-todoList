@@ -10,8 +10,7 @@ import { IconPlus, IconSchool } from "./components/icons"
 import { SubHeading } from "./components/SubHeading"
 import { ToDoItem } from "./components/ToDoItem"
 import { ToDoList } from "./components/ToDoList"
-import TextInput from "./components/TextInput"
-import { ActionButton } from "./components/ActionButton"
+import { ToDoForm } from "./components/ToDoForm"
 
 const todos = [
 	{
@@ -61,7 +60,12 @@ function App() {
 	function toggleDialog() {
 		
 		setDialogShown(!dialogShown);
-		console.log("Dialog alternado:", !dialogShown);
+		
+	}
+
+	function addTodo() {
+
+		toggleDialog();
 	}
 
 	return (
@@ -87,10 +91,7 @@ function App() {
 					</ToDoList>
 					<Footer>
 						<Dialog isShown={dialogShown} onClose={toggleDialog}>
-							<TextInput placeholder="Digite o item que deseja adicionar" />
-							<ActionButton>
-								Salvar item
-							</ActionButton>
+							<ToDoForm onSubmit={addTodo} />
 						</Dialog>
 						<FabButton onClick={toggleDialog}>
 							<IconPlus />
