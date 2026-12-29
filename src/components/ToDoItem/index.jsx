@@ -1,8 +1,12 @@
 import './todo-item.style.css'
+import { use } from 'react';
 import { IconPencil, IconTrash } from "../icons";
+import TodoContext from '~/components/TodoProvider/TodoContext';
 
-export function ToDoItem ({ item, onToggleCompletion, onRemove }) {
-    const styles = ['todo-item']
+export function ToDoItem ({ item }) {
+    
+    const { toggleTodoCompleted, removeTodo } = use(TodoContext);
+    const styles = ['todo-item'];
 
     if (item.completed) {
         styles.push('completed')
@@ -14,12 +18,12 @@ export function ToDoItem ({ item, onToggleCompletion, onRemove }) {
                 {new Date(item.createdAt).toLocaleDateString('pt-BR')}
             </p>
             <div className="details">
-                <input type="checkbox" className="checkbox" defaultChecked={item.completed} onChange={() => onToggleCompletion(item)} />
+                <input type="checkbox" className="checkbox" defaultChecked={item.completed} onChange={() => toggleTodoCompleted(item)} />
                 <p className="description">
                     {item.description}
                 </p>
                 <div className="actions">
-                    <button className="btn" onClick={() => onRemove(item)}>
+                    <button className="btn" onClick={() => removeTodo(item)}>
                         <IconTrash />
                     </button>
                     <button className="btn">

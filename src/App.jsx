@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useState, use } from "react"
+import TodoContext from "~/components/TodoProvider/TodoContext"
 import { ChecklistsWrapper } from "./components/ChecklistsWrapper"
 import { Container } from "./components/Container"
 import { Dialog } from "./components/Dialog"
@@ -7,54 +8,24 @@ import { Footer } from "./components/Footer"
 import { Header } from "./components/Header"
 import { Heading } from "./components/Heading"
 import { IconPlus, IconSchool } from "./components/icons"
-import { SubHeading } from "./components/SubHeading"
-import { ToDoItem } from "./components/ToDoItem"
-import { ToDoList } from "./components/ToDoList"
+import { TodoGroup } from "./components/TodoGroup"
 import { ToDoForm } from "./components/ToDoForm"
 
 function App() {
-
-	const [todos, setTodos] = useState([
-		{ id: 1, description: 'JSX e Componentes', completed: false, createdAt: '2025-06-12' },
-		{ id: 2, description: 'Hooks em React', completed: true, createdAt: '2025-06-10' }
-	]);
+	
+	const { todos, addTodo } = use(TodoContext);
 	const [dialogShown, setDialogShown] = useState(false);
+
+	function handleSubmit(formData) {
+		
+		addTodo(formData);
+		toggleDialog();		
+	}
 
 	function toggleDialog() {
 
 		setDialogShown(!dialogShown);
-
-	}
-
-	function addTodo(formData) {
-
-		const description = formData.get("description");
-		const newTodo = {
-			id: todos.length + 1,
-			description: description,
-			completed: false,
-			createdAt: new Date().toISOString().split('T')[0]
-		}
-		setTodos(prevState => [...prevState, newTodo]);
-		toggleDialog();			
-	}
-
-	function toggleTodoCompletion(todo) {
-
-		setTodos(prevState => prevState.map(t => {
-			
-			if (t.id !== todo.id) return t;
-			return { 
-				...t, 
-				completed: !t.completed 
-			};
-		}));
-	}
-
-	function removeTodo(todo) {
-
-		setTodos(prevState => prevState.filter(t => t.id !== todo.id));
-	}
+	}	
 
 	return (
 		<main>
@@ -65,33 +36,17 @@ function App() {
 					</Heading>
 				</Header>
 				<ChecklistsWrapper>
-					<SubHeading>Para estudar</SubHeading>
-					<ToDoList>
-						{todos
-							.filter(t => !t.completed)
-							.map((t) => {
-								return <ToDoItem 
-									key={t.id} 
-									item={t} 
-									onToggleCompletion={toggleTodoCompletion}
-									onRemove={removeTodo} />
-						})}
-					</ToDoList>
-					<SubHeading>Concluído</SubHeading>
-					<ToDoList>
-						{todos
-							.filter(t => t.completed)
-							.map((t) => {
-								return <ToDoItem 
-									key={t.id} 
-									item={t} 
-									onToggleCompletion={toggleTodoCompletion}
-									onRemove={removeTodo} />
-						})}
-					</ToDoList>
+					<TodoGroup 
+						todos={todos.filter(t => !t.completed)} 
+						heading="Para estudar" 
+					/>
+					<TodoGroup 
+						todos={todos.filter(t => t.completed)} 
+						heading="Concluído" 
+					/>
 					<Footer>
 						<Dialog isShown={dialogShown} onClose={toggleDialog}>
-							<ToDoForm onSubmit={addTodo} />
+							<ToDoForm onSubmit={handleSubmit} />
 						</Dialog>
 						<FabButton onClick={toggleDialog}>
 							<IconPlus />
