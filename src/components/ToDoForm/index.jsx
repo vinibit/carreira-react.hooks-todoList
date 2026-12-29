@@ -5,7 +5,8 @@ import TextInput from '~/components/TextInput';
 export function ToDoForm({ onSubmit }) {
     return (
         <form className="todo-form" action={onSubmit}>
-            <TextInput 
+            <TextInput
+                name="description" 
                 placeholder="Digite o item que deseja adicionar" 
                 required
             />

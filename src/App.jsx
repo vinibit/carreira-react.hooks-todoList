@@ -12,60 +12,48 @@ import { ToDoItem } from "./components/ToDoItem"
 import { ToDoList } from "./components/ToDoList"
 import { ToDoForm } from "./components/ToDoForm"
 
-const todos = [
-	{
-		id: 1,
-		description: "JSX e componentes",
-		completed: false,
-		createdAt: "2022-10-31"
-	},
-	{
-		id: 2,
-		description: "Props, state e hooks",
-		completed: false,
-		createdAt: "2022-10-31"
-	},
-	{
-		id: 3,
-		description: "Ciclo de vida dos componentes",
-		completed: false,
-		createdAt: "2022-10-31"
-	},
-	{
-		id: 4,
-		description: "Testes unitários com Jest",
-		completed: false,
-		createdAt: "2022-10-31"
-	}
-]
-const completed = [
-	{
-		id: 5,
-		description: "Controle de inputs e formulários controlados",
-		completed: true,
-		createdAt: "2022-10-31"
-	},
-	{
-		id: 6,
-		description: "Rotas dinâmicas",
-		completed: true,
-		createdAt: "2022-10-31"
-	}
-]
-
 function App() {
 
-	const [ dialogShown, setDialogShown ] = useState(false);
-	
+	const [todos, setTodos] = useState([
+		{ id: 1, description: 'JSX e Componentes', completed: false, createdAt: '2025-06-12' },
+		{ id: 2, description: 'Hooks em React', completed: true, createdAt: '2025-06-10' }
+	]);
+	const [dialogShown, setDialogShown] = useState(false);
+
 	function toggleDialog() {
-		
+
 		setDialogShown(!dialogShown);
-		
+
 	}
 
-	function addTodo() {
+	function addTodo(formData) {
 
-		toggleDialog();
+		const description = formData.get("description");
+		const newTodo = {
+			id: todos.length + 1,
+			description: description,
+			completed: false,
+			createdAt: new Date().toISOString().split('T')[0]
+		}
+		setTodos(prevState => [...prevState, newTodo]);
+		toggleDialog();			
+	}
+
+	function toggleTodoCompletion(todo) {
+
+		setTodos(prevState => prevState.map(t => {
+			
+			if (t.id !== todo.id) return t;
+			return { 
+				...t, 
+				completed: !t.completed 
+			};
+		}));
+	}
+
+	function removeTodo(todo) {
+
+		setTodos(prevState => prevState.filter(t => t.id !== todo.id));
 	}
 
 	return (
@@ -75,18 +63,30 @@ function App() {
 					<Heading>
 						<IconSchool /> Plano de estudos
 					</Heading>
-				</Header>				
+				</Header>
 				<ChecklistsWrapper>
 					<SubHeading>Para estudar</SubHeading>
 					<ToDoList>
-						{todos.map(function (t) {
-							return <ToDoItem key={t.id} item={t} />
+						{todos
+							.filter(t => !t.completed)
+							.map((t) => {
+								return <ToDoItem 
+									key={t.id} 
+									item={t} 
+									onToggleCompletion={toggleTodoCompletion}
+									onRemove={removeTodo} />
 						})}
 					</ToDoList>
 					<SubHeading>Concluído</SubHeading>
 					<ToDoList>
-						{completed.map(function (t) {
-							return <ToDoItem key={t.id} item={t} />
+						{todos
+							.filter(t => t.completed)
+							.map((t) => {
+								return <ToDoItem 
+									key={t.id} 
+									item={t} 
+									onToggleCompletion={toggleTodoCompletion}
+									onRemove={removeTodo} />
 						})}
 					</ToDoList>
 					<Footer>
