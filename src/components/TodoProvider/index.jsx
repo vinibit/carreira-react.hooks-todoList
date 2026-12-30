@@ -10,7 +10,10 @@ const initialState = [
 function TodoProvider({ children }) {
     
     const savedTodos = localStorage.getItem(LOCAL_STORAGE_KEY);
+
     const [todos, setTodos] = useState(savedTodos ? JSON.parse(savedTodos) : initialState);
+    const [showDialog, setShowDialog] = useState(false);
+    const [selectedTodo, setSelectedTodo] = useState();
 
     useEffect(() => {
 
@@ -27,6 +30,19 @@ function TodoProvider({ children }) {
             createdAt: new Date().toISOString().split('T')[0]
         }
         setTodos(prevState => [...prevState, newTodo]);        
+    }
+
+    function editTodo(formData) {
+
+        const description = formData.get("description");
+        setTodos(prevState => prevState.map(t => {
+
+            if (t.id !== selectedTodo.id) return t;
+            return {
+                ...t,
+                description: description
+            };
+        }));
     }
 
     function toggleTodoCompleted(todo) {
@@ -46,14 +62,31 @@ function TodoProvider({ children }) {
         setTodos(prevState => prevState.filter(t => t.id !== todo.id));
     }
 
+    function openDialog(todo) {
+        
+        setSelectedTodo(todo || null);                
+        setShowDialog(true);
+    }
+
+    function closeDialog() {
+        
+        setShowDialog(false);
+        setSelectedTodo(null);
+    }
+
     return (
         <TodoContext.Provider 
             value={{ 
-                todos, 
-                addTodo, 
+                todos,
+                showDialog,
+                selectedTodo,
+                addTodo,
+                editTodo,
                 toggleTodoCompleted, 
-                removeTodo 
-            }}>
+                removeTodo,                
+                openDialog,
+                closeDialog,
+            }}> 
                 {children}
         </TodoContext.Provider>
     )

@@ -5,7 +5,7 @@ import TodoContext from '~/components/TodoProvider/TodoContext';
 
 export function ToDoItem ({ item }) {
     
-    const { toggleTodoCompleted, removeTodo } = use(TodoContext);
+    const { toggleTodoCompleted, removeTodo, openDialog } = use(TodoContext);
     const styles = ['todo-item'];
 
     if (item.completed) {
@@ -26,7 +26,7 @@ export function ToDoItem ({ item }) {
                     <button className="btn" onClick={() => removeTodo(item)}>
                         <IconTrash />
                     </button>
-                    <button className="btn">
+                    <button className="btn" onClick={() => openDialog(item)}>
                         <IconPencil />
                     </button>
                 </div>

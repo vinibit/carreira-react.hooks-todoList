@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { use, useEffect, useRef } from 'react';
 import { IconClose } from '../icons';
 import './dialog.style.css';
 
@@ -16,6 +16,17 @@ export function Dialog({ isShown, onClose, children }) {
             closeDialog();
         }
     }, [ isShown ]);
+
+    useEffect(() => {
+
+        const dialog = dialogRef.current;
+
+        dialog?.addEventListener('close', onClose);
+
+        return () => {
+            dialog?.removeEventListener('close', onClose);
+        }
+    }, [ onClose ]);
 
     const openDialog = () => {        
         
